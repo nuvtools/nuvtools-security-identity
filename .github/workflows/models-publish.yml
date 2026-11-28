@@ -36,6 +36,6 @@ jobs:
       project: src/NuvTools.Security.Identity.Models/NuvTools.Security.Identity.Models.csproj
       package-id: NuvTools.Security.Identity.Models
       tag-prefix: models-v
-      target-frameworks: "net8.0 net9.0 net10.0"
+      target-frameworks: "net8.0 net9.0 net10.0 net11.0"
       push: ${{ inputs.push == true }}
     secrets: inherit

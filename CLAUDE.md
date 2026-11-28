@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-NuvTools.Security.Identity is a modular library suite for ASP.NET Identity integration targeting .NET 8, .NET 9, and .NET 10. The solution consists of four NuGet packages that provide identity models, permission-based authorization, user management services, and Entity Framework Core persistence.
+NuvTools.Security.Identity is a modular library suite for ASP.NET Identity integration targeting .NET 8, .NET 9, .NET 10, and .NET 11 (`net8.0;net9.0;net10.0;net11.0`). The solution consists of four NuGet packages that provide identity models, permission-based authorization, user management services, and Entity Framework Core persistence.
 
 - **src/NuvTools.Security.Identity.Models** - Base models, form DTOs, and API models with localized validation
 - **src/NuvTools.Security.Identity** - Permission-based authorization with dynamic policy provider
@@ -15,7 +15,7 @@ All libraries are published as NuGet packages.
 
 ## Build and Test Commands
 
-**Note:** This solution uses the modern `.slnx` (XML-based solution) format introduced in Visual Studio 2022 v17.11.
+**Note:** This solution uses the modern `.slnx` (XML-based solution) format introduced in Visual Studio 2022 v17.11. Building requires the .NET 11 SDK.
 
 ### Build the solution
 ```bash
@@ -135,21 +135,23 @@ Each package has its own manually-run publish workflow (`models-publish.yml`, `i
 
 ## Dependencies
 
+.NET platform packages (`Microsoft.Extensions.*`, `Microsoft.AspNetCore.*`) are referenced per target framework from that framework's own .NET line: net8.0 → 8.0.x, net9.0 → 9.0.x, net10.0 → 10.0.x, net11.0 → 11.0.x. NuvTools.* package references follow the current major (11.0.0). See each `.csproj` for exact versions.
+
 ### NuvTools.Security.Identity.Models
-- Microsoft.Extensions.Identity.Stores [10.0.2,10.1.0)
-- NuvTools.Resources [10.1.1,10.2.0)
-- NuvTools.Validation [10.1.0,10.2.0)
+- Microsoft.Extensions.Identity.Stores (per target framework)
+- NuvTools.Resources
+- NuvTools.Validation
 
 ### NuvTools.Security.Identity
-- Microsoft.AspNetCore.Authorization [10.0.2,10.1.0)
-- NuvTools.Security [10.1.0,10.2.0)
+- Microsoft.AspNetCore.Authorization (per target framework)
+- NuvTools.Security
 
 ### NuvTools.Security.Identity.AspNetCore
-- NuvTools.Common [10.0.2,10.1.0)
-- NuvTools.Security [10.1.0,10.2.0)
+- NuvTools.Common
+- NuvTools.Security
 - NuvTools.Security.Identity.Models (project reference)
 - FrameworkReference: Microsoft.AspNetCore.App
 
 ### NuvTools.Security.Identity.EntityFrameworkCore
-- Microsoft.AspNetCore.Identity.EntityFrameworkCore (version varies by target framework)
-- NuvTools.Data.EntityFrameworkCore [10.1.0,10.2.0)
+- Microsoft.AspNetCore.Identity.EntityFrameworkCore (per target framework)
+- NuvTools.Data.EntityFrameworkCore
