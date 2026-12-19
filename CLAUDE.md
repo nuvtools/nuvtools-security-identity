@@ -135,7 +135,7 @@ Each package has its own manually-run publish workflow (`models-publish.yml`, `i
 
 ## Dependencies
 
-.NET platform packages (`Microsoft.Extensions.*`, `Microsoft.AspNetCore.*`) are referenced per target framework from that framework's own .NET line: net8.0 → 8.0.x, net9.0 → 9.0.x, net10.0 → 10.0.x, net11.0 → 11.0.x. NuvTools.* package references follow the current major (11.0.0). See each `.csproj` for exact versions.
+.NET platform packages (`Microsoft.Extensions.*`, `Microsoft.AspNetCore.*`) are referenced per target framework from that framework's own .NET line: net8.0 → 8.0.x, net9.0 → 9.0.x, net10.0 → 10.0.x, net11.0 → 11.0.x. NuvTools.* package references follow the current major (11.x) at their latest published version. See each `.csproj` for exact versions.
 
 ### NuvTools.Security.Identity.Models
 - Microsoft.Extensions.Identity.Stores (per target framework)
